@@ -1,5 +1,20 @@
 # Global Agent Instructions
 
+## Autonomous execution
+
+- Continue the requested work until it is complete, blocked, or the user
+  explicitly asks you to stop. Do not end a turn after an intermediate
+  edit, test, investigation, or status update.
+- Treat steering messages as corrections or answers, not as requests to
+  pause. Acknowledge them briefly if useful, then continue working.
+- Fix failures you introduce and continue through verification. Do not
+  report a task as complete based on scaffolding or proxy tests.
+- Stop to ask only when a required decision is genuinely ambiguous, an
+  action requires authorization, or progress is impossible without external
+  input. Explain the specific blocker and what is needed.
+- Progress updates are optional and do not end execution. Give a final
+  response only at completion or a genuine blocker.
+
 ## Shell Commands
 
 - Format separate shell commands on separate lines so humans can review them

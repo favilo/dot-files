@@ -268,8 +268,12 @@ local servers = {
     filetypes = { "unison", "u" },
   },
   microcad = {
+    -- µcad LSP 0.5.1 can emit overflowing semantic-token offsets, freezing Neovim.
+    on_init = function(client)
+      client.server_capabilities.semanticTokensProvider = nil
+    end,
     filetypes = { "microcad", "mcad", "ucad", "µcad" },
-    cmd = { "microcad-lsp", "--stdio" },
+    cmd = { "mucad-lsp", "--stdio" },
     root_markers = { { "mcad.toml", "ucad.toml", "µcad.toml" }, ".git", ".jj" },
     env = {
       RUST_LOG = "debug",

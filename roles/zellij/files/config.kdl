@@ -487,3 +487,6 @@ show_startup_tips false
 // Default: true
 //
 // show_release_notes false
+pane_frames false
+serialize_pane_viewport true
+scroll_mode_sync false

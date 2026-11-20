@@ -68,6 +68,9 @@ return {
     lazy = false,
     ---@module 'treesitter-modules'
     opts = {
+      highlight = {
+        enable = { "mucad" },
+      },
       incremental_selection = {
         enable = true,
         keymaps = {

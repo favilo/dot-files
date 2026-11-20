@@ -52,6 +52,18 @@
       exe: just
     - name: cargo-nextest
       exe: cargo-nextest
+    - name: tree-sitter-cli
+      exe: tree-sitter
+  when: not ansible_check_mode
+
+- name: Install µcad tools from source
+  command: "{{ dotfiles_user_home }}/.cargo/bin/cargo install {{ item }}"
+  args:
+    creates: "{{ dotfiles_user_home }}/.cargo/bin/{{ item }}"
+  loop:
+    - mucad
+    - mucad-lsp
+    - mucad-viewer
   when: not ansible_check_mode
 
 - name: Kitty config dir
