@@ -47,6 +47,90 @@
   loop: "{{ pi_agent_repositories }}"
   when: not ansible_check_mode
 
+- name: Check that rustup is available for Pi extensions
+  ansible.builtin.stat:
+    path: "{{ dotfiles_user_home }}/.cargo/bin/rustup"
+  register: pi_rustup
+
+- name: Require Rust tooling for Pi extensions
+  ansible.builtin.assert:
+    that: pi_rustup.stat.exists
+    fail_msg: >-
+      pi-extensions requires rustup from the programming role before its native
+      WebAssembly package can be built.
+
+- name: List installed Rust targets for Pi extensions
+  ansible.builtin.command:
+    cmd: "{{ dotfiles_user_home }}/.cargo/bin/rustup target list --installed"
+  register: pi_rust_targets
+  changed_when: false
+  check_mode: false
+
+- name: Report missing Rust target for Pi extensions in check mode
+  ansible.builtin.debug:
+    msg: "Would install Rust target wasm32-wasip1-threads for pi-extensions."
+  when:
+    - ansible_check_mode
+    - "'wasm32-wasip1-threads' not in pi_rust_targets.stdout_lines"
+
+- name: Install Rust target for Pi extensions
+  ansible.builtin.command:
+    cmd: "{{ dotfiles_user_home }}/.cargo/bin/rustup target add wasm32-wasip1-threads"
+  when:
+    - not ansible_check_mode
+    - "'wasm32-wasip1-threads' not in pi_rust_targets.stdout_lines"
+
+- name: Require a supported wasi-sdk platform for Pi extensions
+  ansible.builtin.assert:
+    that:
+      - ansible_facts.system in ['Darwin', 'Linux']
+      - pi_wasi_sdk_architecture != 'unsupported'
+    fail_msg: >-
+      pi-extensions supports wasi-sdk only on Darwin or Linux with aarch64 or
+      x86_64 architecture; detected {{ ansible_facts.system }} {{ ansible_facts.architecture }}.
+
+- name: Check wasi-sdk installation for Pi extensions
+  ansible.builtin.stat:
+    path: "{{ pi_wasi_sdk_dir }}/bin/clang"
+  register: pi_wasi_sdk_clang
+
+- name: Report missing wasi-sdk for Pi extensions in check mode
+  ansible.builtin.debug:
+    msg: "Would install {{ pi_wasi_sdk_name }} from {{ pi_wasi_sdk_url }}."
+  when:
+    - ansible_check_mode
+    - not pi_wasi_sdk_clang.stat.exists
+
+- name: Download wasi-sdk for Pi extensions
+  ansible.builtin.get_url:
+    url: "{{ pi_wasi_sdk_url }}"
+    dest: "/tmp/{{ pi_wasi_sdk_name }}.tar.gz"
+    mode: "0644"
+  when:
+    - not ansible_check_mode
+    - not pi_wasi_sdk_clang.stat.exists
+
+- name: Extract wasi-sdk for Pi extensions
+  ansible.builtin.unarchive:
+    src: "/tmp/{{ pi_wasi_sdk_name }}.tar.gz"
+    dest: "{{ dotfiles_user_home }}/.local"
+    remote_src: true
+    creates: "{{ pi_wasi_sdk_dir }}/bin/clang"
+  when: not ansible_check_mode
+
+- name: Remove wasi-sdk archive for Pi extensions
+  ansible.builtin.file:
+    path: "/tmp/{{ pi_wasi_sdk_name }}.tar.gz"
+    state: absent
+  when: not ansible_check_mode
+
+- name: Link wasi-sdk for Pi extensions
+  ansible.builtin.file:
+    src: "{{ pi_wasi_sdk_dir }}"
+    dest: "{{ dotfiles_user_home }}/.local/wasi-sdk"
+    state: link
+    force: true
+
 - name: Hard link global agent instructions AGENTS.md
   ansible.builtin.file:
     src: "{{ dotfiles_home }}/roles/pi/files/agents/AGENTS.md"
@@ -101,4 +185,12 @@
     path: "{{ pi_agent_dir }}/npm"
     state: present
     ignore_scripts: true
+  when: not ansible_check_mode
+
+- name: Build checked-out Pi extensions
+  community.general.npm:
+    path: "{{ pi_agents_dir }}/pi-extensions"
+    state: present
+  environment:
+    WASI_SDK_PATH: "{{ dotfiles_user_home }}/.local/wasi-sdk"
   when: not ansible_check_mode
