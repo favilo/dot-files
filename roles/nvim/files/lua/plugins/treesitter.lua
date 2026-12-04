@@ -1,19 +1,20 @@
-local parsers = require("nvim-treesitter.parsers")
-local configs = parsers.get_parser_configs and parsers.get_parser_configs() or {}
-configs.microcad = {
-  install_info = {
-    url = "~/git/utilities/tree-sitter-grammars/microcad",
-    -- optional entries
-    files = { "src/parser.c" },
-    generate = true,
-    generate_from_json = false,
-    -- queries = 'queries/neovim', -- symlink queries from given directory
-  },
-  filetype = "microcad",
-}
-vim.treesitter.language.register("microcad", { "mcad", "ucad", "µcad" })
+vim.api.nvim_create_autocmd("User", {
+  pattern = "TSUpdate",
+  callback = function()
+    require("nvim-treesitter.parsers").mucad = {
+      install_info = {
+        url = "https://github.com/mucad-lang/mucad",
+        branch = "main",
+        location = "editors/tree-sitter-mucad",
+        queries = "editors/tree-sitter-mucad/queries",
+      },
+    }
+  end,
+})
+vim.treesitter.language.register("mucad", { "microcad", "mcad", "ucad", "µcad" })
 vim.filetype.add({
   extension = {
+    mu = "microcad",
     mcad = "microcad",
     ucad = "microcad",
     ["µcad"] = "microcad",
