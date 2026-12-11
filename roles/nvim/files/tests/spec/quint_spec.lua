@@ -1,0 +1,22 @@
+describe("quint configuration", function()
+  it("detects .qnt files as quint filetype", function()
+    require("config.filetypes")
+    assert.equals("quint", vim.filetype.match({ filename = "bank.qnt" }))
+  end)
+
+  it("registers quint LSP server configuration", function()
+    local servers = require("plugins.lsp.servers").servers
+    assert.is_not_nil(servers.quint)
+    assert.same({ "quint-language-server", "--stdio" }, servers.quint.cmd)
+    assert.same({ "quint" }, servers.quint.filetypes)
+  end)
+
+  it("registers quint-language-server in mason registry via mason_custom", function()
+    require("mason").setup()
+    require("plugins.lsp.mason_custom").setup()
+    local mr = require("mason-registry")
+    assert.is_true(mr.has_package("quint-language-server"))
+    local pkg = mr.get_package("quint-language-server")
+    assert.equals("quint-language-server", pkg.name)
+  end)
+end)

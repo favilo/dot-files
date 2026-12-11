@@ -16,15 +16,19 @@ vim.api.nvim_create_autocmd("LspAttach", {
 })
 
 require("mason").setup()
+require("plugins.lsp.mason_custom").setup()
 
 local mason_registry = require("mason-registry")
 
-local function install_mdformat_gfm(pkg)
+local mdformat_plugins = { "mdformat-gfm", "mdformat-frontmatter" }
+
+local function install_mdformat_plugins(pkg)
   local pip = pkg:get_install_path() .. "/venv/bin/pip"
-  vim.system({ pip, "install", "mdformat-gfm" }, { text = true }, function(result)
+  local cmd = vim.list_extend({ pip, "install" }, mdformat_plugins)
+  vim.system(cmd, { text = true }, function(result)
     if result.code ~= 0 then
       vim.schedule(function()
-        vim.notify("mdformat-gfm install failed:\n" .. (result.stderr or ""), vim.log.levels.ERROR)
+        vim.notify("mdformat plugins install failed:\n" .. (result.stderr or ""), vim.log.levels.ERROR)
       end)
     end
   end)
@@ -32,7 +36,7 @@ end
 
 mason_registry:on("package:install:success", function(pkg)
   if pkg.name == "mdformat" then
-    install_mdformat_gfm(pkg)
+    install_mdformat_plugins(pkg)
   end
 end)
 
@@ -54,7 +58,7 @@ local ensure_installed = {
   -- 'codelldb',
   "mdformat",
 }
-local mason_tools = { mdformat = true }
+local mason_tools = { mdformat = true, ["quint-language-server"] = true }
 local lsp_servers = vim.tbl_filter(function(name)
   return not mason_tools[name]
 end, ensure_installed)
@@ -73,9 +77,9 @@ local function ensure_mason_tool(name)
     return
   end
   local python = pkg:get_install_path() .. "/venv/bin/python"
-  vim.system({ python, "-c", "import mdformat_gfm" }, { text = true }, function(result)
+  vim.system({ python, "-c", "import mdformat_gfm, mdformat_frontmatter" }, { text = true }, function(result)
     if result.code ~= 0 then
-      install_mdformat_gfm(pkg)
+      install_mdformat_plugins(pkg)
     end
   end)
 end

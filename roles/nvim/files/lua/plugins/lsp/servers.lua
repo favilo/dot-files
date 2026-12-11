@@ -279,6 +279,11 @@ local servers = {
       RUST_LOG = "debug",
     },
   },
+  quint = {
+    filetypes = { "quint" },
+    cmd = { "quint-language-server", "--stdio" },
+    root_markers = { "quint.json", ".git", ".jj" },
+  },
 }
 M.servers = servers
 
