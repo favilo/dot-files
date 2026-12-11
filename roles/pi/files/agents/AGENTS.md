@@ -23,10 +23,13 @@
   file contents and searching code. Prefer those over Bash `rg`, `find`,
   `ls`, or `cat` so humans are not prompted for read-only inspection. Use
   Bash only when execution is required.
-- Never use Ruby. Use Python only when a task cannot easily be done with simple
-  shell commands. For parsing or manipulating YAML, use `yq` exclusively. For
-  JSON, use `jq` exclusively. Do not use Python to read JSON or YAML when `jq`
-  or `yq` already covers the job.
+- This rule covers every Bash equivalent of a read-only inspection, not just
+  `rg`/`find`/`ls`/`cat`: never use `sed -n` or `head`/`tail`/`awk` to view
+  file contents (use `read` with `offset`/`limit`), and never use Bash `grep`
+  (use the `grep` tool). If a dedicated tool can produce the output, the Bash
+  variant must not run.
+- Never use Perl or Ruby. Use Python only when simple shell commands cannot
+  easily do the task. Use `yq` exclusively for YAML and `jq` exclusively for JSON.
 - Format all scripts for easy human review, including temporary Python or
   TypeScript scripts and scripts used to test TypeScript code. Use readable
   heredoc scripts for one-off Bash commands when a script is needed; the
