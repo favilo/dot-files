@@ -13,7 +13,7 @@ local update_all_buffers_on_switch = function(_, prev_path)
   end
 
   local cwd = vim.loop.cwd()
-  vim.tbl_map(function(win)
+  local function process_win(win)
     if prev_path == nil then
       update_cmd(win)
       return
@@ -52,7 +52,11 @@ local update_all_buffers_on_switch = function(_, prev_path)
     local bufnr = vim.fn.bufnr(final_path, true)
     vim.api.nvim_set_option_value("buflisted", true, { buf = bufnr })
     vim.api.nvim_win_set_buf(win, bufnr)
-  end, vim.api.nvim_list_wins())
+  end
+
+  for _, win in ipairs(vim.api.nvim_list_wins()) do
+    process_win(win)
+  end
 end
 
 Hooks.register(Hooks.type.SWITCH, function(path, prev_path)

@@ -8,9 +8,9 @@
   when: not ansible_check_mode
 
 - name: Install Neovim version via bob
-  command: "{{ dotfiles_user_home }}/.cargo/bin/bob use v0.12.2"
+  command: "{{ dotfiles_user_home }}/.cargo/bin/bob use {{ nvim_version }}"
   args:
-    creates: "{{ dotfiles_user_home }}/.local/share/bob/v0.12.2"
+    creates: "{{ dotfiles_user_home }}/.local/share/bob/{{ nvim_version }}"
 
 - name: Link nvim config directory
   file:

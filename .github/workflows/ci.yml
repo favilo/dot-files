@@ -37,10 +37,17 @@ jobs:
       - name: Install just
         uses: extractions/setup-just@v2
 
+      - name: Read Neovim version from Ansible
+        id: nvim-version
+        run: |
+          version=$(grep '^nvim_version:' roles/nvim/defaults/main.yml | awk '{print $2}' | tr -d '"')
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+
       - name: Install Neovim
         uses: rhysd/action-setup-vim@v1
         with:
           neovim: true
+          version: ${{ steps.nvim-version.outputs.version }}
 
       - name: Install lua-language-server
         run: |

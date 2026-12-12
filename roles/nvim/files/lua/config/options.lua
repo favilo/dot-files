@@ -1,3 +1,4 @@
+---@type table<string, any>
 local options = {
   -- clipboard      = "unnamed,unnamedplus",   --- Copy-paste between vim and everything else
   cmdheight = 1, --- Give more space for displaying messages

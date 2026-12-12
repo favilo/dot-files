@@ -39,10 +39,8 @@
 
 - **Never use `git` on this machine.** Always use **Jujutsu (`jj`)** for all
   version control operations.
-- Do not execute raw `git` commands (such as `git commit`, `git checkout`, `git
-  branch`, `git push`, `git rebase`, etc.).
-- Use the appropriate `jj` workflow commands instead (e.g., `jj status`, `jj
-  diff`, `jj describe`, `jj new`, `jj bookmark`, `jj git push`).
+- Do not execute raw `git` commands (such as `git commit`, `git checkout`, `git branch`, `git push`, `git rebase`, etc.).
+- Use the appropriate `jj` workflow commands instead (e.g., `jj status`, `jj diff`, `jj describe`, `jj new`, `jj bookmark`, `jj git push`).
 - Do not use bash substitutions, heredocs, or `cat` to build commit, describe,
   MR, or PR message bodies. Pass the text as a direct string flag (`-m`, `-d`,
   `--title`), or write a file with the `write` tool and pass `--description-file`
