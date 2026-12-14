@@ -12,7 +12,7 @@ return {
       { "nvim-lua/plenary.nvim" },
       {
         "nvim-telescope/telescope-fzf-native.nvim",
-        build = "cmake -S. -Bbuild -DCMAKE_BUILD_TYPE=Release && cmake --build build --config Release",
+        build = "make",
       },
 
       { "cljoly/telescope-repo.nvim" },
@@ -68,6 +68,9 @@ return {
     lazy = false,
     ---@module 'treesitter-modules'
     opts = {
+      highlight = {
+        enable = { "mucad" },
+      },
       incremental_selection = {
         enable = true,
         keymaps = {

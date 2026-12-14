@@ -16,5 +16,7 @@ vim.filetype.add({
     allium = "allium",
     -- Beancount ledgers
     bean = "beancount",
+    -- Quint specifications
+    qnt = "quint",
   },
 })

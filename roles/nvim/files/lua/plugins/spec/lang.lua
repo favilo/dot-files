@@ -110,4 +110,37 @@ return {
   },
   -- { "Apeiros-46B/uiua.vim" },
   { "sputnick1124/uiua.vim" },
+  {
+    "informalsystems/quint",
+    ft = { "quint" },
+    config = function(plugin)
+      local quint_syntax = plugin.dir .. "/editor-plugins/vim/quint.vim"
+      if vim.fn.filereadable(quint_syntax) == 1 then
+        vim.cmd("source " .. vim.fn.fnameescape(quint_syntax))
+      end
+    end,
+  },
+  {
+    "stevearc/conform.nvim",
+    event = { "BufReadPre", "BufNewFile" },
+    cmd = { "ConformInfo" },
+    keys = {
+      {
+        "<leader>cf",
+        function()
+          require("conform").format({ async = true, lsp_format = "fallback", timeout_ms = 10000 })
+        end,
+        mode = { "n", "v" },
+        desc = "Format buffer",
+      },
+    },
+    opts = {
+      formatters_by_ft = {
+        markdown = { "mdformat" },
+      },
+      default_format_opts = {
+        lsp_format = "fallback",
+      },
+    },
+  },
 }

@@ -1,0 +1,15 @@
+{
+  "name": "pi-extensions",
+  "private": true,
+  "dependencies": {
+    "@billjr99/pi-openai-compat": "^1.1.53",
+    "@lolipopshock/pi-clm": "^1.0.0",
+    "pi-anthropic-oauth": "^0.3.11",
+    "pi-context": "^2.3.0",
+    "pi-effort": "^0.1.1",
+    "pi-llama-cpp-stats": "^0.1.11",
+    "pi-vim": "^0.16.0",
+    "pi-wakatime": "^1.1.3",
+    "pi-web-access": "^0.48.0"
+  }
+}

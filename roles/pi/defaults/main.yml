@@ -1,0 +1,23 @@
+---
+pi_agent_dir: "{{ dotfiles_user_home }}/.pi/agent"
+pi_agents_dir: "{{ dotfiles_user_home }}/git/agents"
+
+pi_wasi_sdk_version: "34.0"
+pi_wasi_sdk_release: "wasi-sdk-34"
+pi_wasi_sdk_platform: "{{ 'macos' if ansible_facts.system == 'Darwin' else 'linux' }}"
+pi_wasi_sdk_architecture: "{{ {'aarch64': 'arm64', 'arm64': 'arm64', 'x86_64': 'x86_64'}.get(ansible_facts.architecture, 'unsupported') }}"
+pi_wasi_sdk_name: "wasi-sdk-{{ pi_wasi_sdk_version }}-{{ pi_wasi_sdk_architecture }}-{{ pi_wasi_sdk_platform }}"
+pi_wasi_sdk_dir: "{{ dotfiles_user_home }}/.local/{{ pi_wasi_sdk_name }}"
+pi_wasi_sdk_url: "https://github.com/WebAssembly/wasi-sdk/releases/download/{{ pi_wasi_sdk_release }}/{{ pi_wasi_sdk_name }}.tar.gz"
+
+pi_agent_repositories:
+  - name: bigpowers
+    repo: "git@github.com:favilo/bigpowers.git"
+  - name: pi-account-switcher
+    repo: "git@github.com:favilo/pi-account-switcher.git"
+  - name: pi-cursor-sdk
+    repo: "git@github.com:favilo/pi-cursor-sdk.git"
+  - name: pi-extensions
+    repo: "git@github.com:favilo/pi-extensions.git"
+  - name: pi-obsidian
+    repo: "git@github.com:favilo/pi-obsidian.git"
